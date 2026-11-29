@@ -6,8 +6,15 @@ Part of the [SigmaOS](https://github.com/AaryanSinghChauhan09/Sigma) modular ope
 
 ## Usage
 
-```bash
-sigmaos-proton --help
+```sh
+usage: sigmaos-proton <command> [args]
+commands:
+  version add <id> <path>
+  version default <id>
+  versions
+  game add <app-id> <name> <version-id>
+  game get <app-id>
+  games
 ```
 
 ## Development
