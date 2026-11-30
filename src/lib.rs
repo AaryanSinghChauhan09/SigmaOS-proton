@@ -1,8 +1,8 @@
 #![forbid(unsafe_code)]
 //! SigmaOS Proton integration: manage Proton versions and Steam game compatibility.
 
-use thiserror::Error;
 use serde::{Deserialize, Serialize};
+use thiserror::Error;
 
 #[derive(Debug, Error)]
 pub enum ProtonError {
@@ -23,7 +23,11 @@ pub struct ProtonVersion {
 
 impl ProtonVersion {
     pub fn new(id: &str, path: &str) -> Self {
-        Self { id: id.to_string(), path: path.to_string(), is_default: false }
+        Self {
+            id: id.to_string(),
+            path: path.to_string(),
+            is_default: false,
+        }
     }
 }
 
@@ -37,7 +41,12 @@ pub struct ProtonGame {
 
 impl ProtonGame {
     pub fn new(steam_app_id: u32, name: &str, proton_version: &str) -> Self {
-        Self { steam_app_id, name: name.to_string(), proton_version: proton_version.to_string(), enabled: true }
+        Self {
+            steam_app_id,
+            name: name.to_string(),
+            proton_version: proton_version.to_string(),
+            enabled: true,
+        }
     }
 }
 
@@ -47,30 +56,52 @@ pub struct ProtonManager {
 }
 
 impl ProtonManager {
-    pub fn new() -> Self { Self { versions: Vec::new(), games: Vec::new() } }
+    pub fn new() -> Self {
+        Self {
+            versions: Vec::new(),
+            games: Vec::new(),
+        }
+    }
 
-    pub fn add_version(&mut self, v: ProtonVersion) { self.versions.push(v); }
+    pub fn add_version(&mut self, v: ProtonVersion) {
+        self.versions.push(v);
+    }
 
     pub fn set_default(&mut self, id: &str) -> Result<(), ProtonError> {
         let found = self.versions.iter_mut().find(|v| v.id == id);
         match found {
-            Some(v) => { v.is_default = true; Ok(()) }
+            Some(v) => {
+                v.is_default = true;
+                Ok(())
+            }
             None => Err(ProtonError::VersionNotFound(id.to_string())),
         }
     }
 
-    pub fn register_game(&mut self, game: ProtonGame) { self.games.push(game); }
+    pub fn register_game(&mut self, game: ProtonGame) {
+        self.games.push(game);
+    }
 
     pub fn get_game(&self, app_id: u32) -> Result<&ProtonGame, ProtonError> {
-        self.games.iter().find(|g| g.steam_app_id == app_id)
+        self.games
+            .iter()
+            .find(|g| g.steam_app_id == app_id)
             .ok_or(ProtonError::GameNotRegistered(app_id))
     }
 
-    pub fn list_versions(&self) -> &[ProtonVersion] { &self.versions }
-    pub fn list_games(&self) -> &[ProtonGame] { &self.games }
+    pub fn list_versions(&self) -> &[ProtonVersion] {
+        &self.versions
+    }
+    pub fn list_games(&self) -> &[ProtonGame] {
+        &self.games
+    }
 }
 
-impl Default for ProtonManager { fn default() -> Self { Self::new() } }
+impl Default for ProtonManager {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 
 #[cfg(test)]
 mod tests {
@@ -162,5 +193,4 @@ mod tests {
         assert!(versions.iter().find(|v| v.id == "p2").unwrap().is_default);
         assert!(!versions.iter().find(|v| v.id == "p1").unwrap().is_default);
     }
-
 }

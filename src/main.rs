@@ -3,8 +3,8 @@
 //! Backed by `sigmaos_proton::{ProtonGame, ProtonManager, ProtonVersion}`.
 //! State persists as JSON under `$XDG_STATE_HOME/sigmaos/proton.json`.
 
-use sigmaos_proton::{ProtonGame, ProtonManager, ProtonVersion};
 use serde::{Deserialize, Serialize};
+use sigmaos_proton::{ProtonGame, ProtonManager, ProtonVersion};
 use std::env;
 use std::fs;
 use std::path::PathBuf;
@@ -20,7 +20,9 @@ fn state_path() -> PathBuf {
     let base = env::var_os("XDG_STATE_HOME")
         .map(PathBuf::from)
         .unwrap_or_else(|| {
-            let mut p = env::var_os("HOME").map(PathBuf::from).unwrap_or_else(|| PathBuf::from("/tmp"));
+            let mut p = env::var_os("HOME")
+                .map(PathBuf::from)
+                .unwrap_or_else(|| PathBuf::from("/tmp"));
             p.push(".local/state");
             p
         });
@@ -87,7 +89,9 @@ fn main() {
                 if args.len() != 3 {
                     return Err("usage: sigmaos-proton version default <id>".into());
                 }
-                manager(&state).set_default(&args[2]).map_err(|e| e.to_string())?;
+                manager(&state)
+                    .set_default(&args[2])
+                    .map_err(|e| e.to_string())?;
                 for v in &mut state.versions {
                     v.is_default = v.id == args[2];
                 }
@@ -96,12 +100,19 @@ fn main() {
             }
             ("versions", _) => {
                 for v in manager(&state).list_versions() {
-                    println!("{} {} {}", v.id, v.path, if v.is_default { "[default]" } else { "" });
+                    println!(
+                        "{} {} {}",
+                        v.id,
+                        v.path,
+                        if v.is_default { "[default]" } else { "" }
+                    );
                 }
             }
             ("game", Some("add")) => {
                 if args.len() != 5 {
-                    return Err("usage: sigmaos-proton game add <app-id> <name> <version-id>".into());
+                    return Err(
+                        "usage: sigmaos-proton game add <app-id> <name> <version-id>".into(),
+                    );
                 }
                 let id: u32 = args[2].parse().map_err(|_| "invalid app id".to_string())?;
                 state.games.retain(|g| g.steam_app_id != id);
