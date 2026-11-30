@@ -120,4 +120,47 @@ mod tests {
         // Assert
         assert!(matches!(result, Err(ProtonError::GameNotRegistered(99999))));
     }
+
+    #[test]
+    fn test_version_not_default_initially_aaa() {
+        // Arrange / Act
+        let v = ProtonVersion::new("proton-8", "/opt/proton-8");
+        // Assert
+        assert!(!v.is_default);
+        assert_eq!(v.path, "/opt/proton-8");
+    }
+
+    #[test]
+    fn test_game_enabled_by_default_aaa() {
+        // Arrange / Act
+        let g = ProtonGame::new(570, "Dota 2", "proton-9");
+        // Assert
+        assert!(g.enabled);
+        assert_eq!(g.steam_app_id, 570);
+    }
+
+    #[test]
+    fn test_list_games_after_register_aaa() {
+        // Arrange
+        let mut mgr = ProtonManager::new();
+        // Act
+        mgr.register_game(ProtonGame::new(730, "CS2", "proton-9"));
+        // Assert
+        assert_eq!(mgr.list_games().len(), 1);
+    }
+
+    #[test]
+    fn test_set_default_marks_only_target_aaa() {
+        // Arrange
+        let mut mgr = ProtonManager::new();
+        mgr.add_version(ProtonVersion::new("p1", "/p1"));
+        mgr.add_version(ProtonVersion::new("p2", "/p2"));
+        // Act
+        mgr.set_default("p2").unwrap();
+        // Assert
+        let versions = mgr.list_versions();
+        assert!(versions.iter().find(|v| v.id == "p2").unwrap().is_default);
+        assert!(!versions.iter().find(|v| v.id == "p1").unwrap().is_default);
+    }
+
 }
