@@ -1,6 +1,6 @@
 ---
 name: sigmaos-proton-maintenance
-description: Maintain SigmaOS-proton (system): Proton/Steam Play integration for SigmaOS
+description: "Maintain SigmaOS-proton (system): Proton/Steam Play integration for SigmaOS"
 ---
 
 # SigmaOS-proton Maintenance & Parity Skill
