@@ -4,5 +4,9 @@ version = "0.1.0"
 category = "app-environment"
 description = "Proton/Steam Play integration for SigmaOS"
 
+[contract]
+provides = ["sigmaos-proton"]
+depends_on = []
+
 [maturity]
 status = "implemented"

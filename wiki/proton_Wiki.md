@@ -6,7 +6,7 @@ Proton/Steam Play integration for SigmaOS
 
 SigmaOS-proton is a SigmaOS component. **Category:** app-environment
 
-**Provides:** (none declared)
+**Provides:** `sigmaos-proton`
 
 **Depends on:** (none)
 
